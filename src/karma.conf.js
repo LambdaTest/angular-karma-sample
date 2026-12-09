@@ -1,9 +1,9 @@
 // Karma configuration file, see link for more information
 // https://karma-runner.github.io/6.4/config/configuration-file.html
 
-const LambdaTunnel = require('@lambdatest/node-tunnel');
+import LambdaTunnel from '@lambdatest/node-tunnel';
 
-module.exports = async function (config) {
+export default async function (config) {
   const user = process.env.LT_USERNAME;
   const key = process.env.LT_ACCESS_KEY;
   if (!user || !key) {
@@ -52,7 +52,7 @@ module.exports = async function (config) {
     },
     singleRun: true
   });
-};
+}
 
 function stopTunnelOnExit(tunnel) {
   const factory = (emitter) => {
