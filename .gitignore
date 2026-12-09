@@ -162,3 +162,6 @@ typings/
 
 /LT
 /LT_*
+# TestMu AI tunnel binary and files written by @lambdatest/node-tunnel
+.lambdatest/
+ltcupdate
