@@ -17,9 +17,10 @@ With TestMu AI (Formerly LambdaTest), you can perform End-to-End (E2E) testing b
 
 ### Prerequisites
 
-- Node.js and npm (latest stable)
-- Angular CLI: `npm install -g @angular/cli`
+- Node.js 20.19 or later (20, 22 and 24 are supported)
 - A TestMu AI (Formerly LambdaTest) account with your username and access key
+
+No global installs are needed: Angular CLI and Karma come with `npm install`.
 
 ### Setup
 
@@ -27,7 +28,7 @@ Clone and install dependencies:
 
 ```bash
 git clone https://github.com/LambdaTest/angular-karma-sample && cd angular-karma-sample
-npm install -g karma-cli && npm install
+npm install
 ```
 
 Set your credentials as environment variables.
@@ -35,46 +36,34 @@ Set your credentials as environment variables.
 **macOS / Linux:**
 
 ```bash
-export LT_USERNAME="YOUR_USERNAME"
-export LT_ACCESS_KEY="YOUR_ACCESS_KEY"
-export LT_TUNNEL="YOUR_TUNNEL_NAME"
+export LT_USERNAME=YOUR_USERNAME
+export LT_ACCESS_KEY=YOUR_ACCESS_KEY
 ```
 
 **Windows:**
 
 ```bash
-set LT_USERNAME="YOUR_USERNAME"
-set LT_ACCESS_KEY="YOUR_ACCESS_KEY"
-set LT_TUNNEL="YOUR_TUNNEL_NAME"
+set LT_USERNAME=YOUR_USERNAME
+set LT_ACCESS_KEY=YOUR_ACCESS_KEY
 ```
 
 ### Run tests
 
 ```bash
-karma start karma.conf.js
+npm test
 ```
 
-For parallel execution across browsers:
+This builds the Angular tests, starts a TestMu AI tunnel, runs them on Chrome (latest) on Windows 11, stops the tunnel and exits with a non-zero code if any test fails. View results on your TestMu AI dashboard under the build "Angular Karma Sample".
 
-```bash
-ng test
-```
+### How the tunnel works
 
-View results on your TestMu AI dashboard.
+Karma serves the tests from your machine (`http://localhost:9876`). The cloud browser reaches it through a TestMu AI tunnel, which `src/karma.conf.js` starts and stops for you with [@lambdatest/node-tunnel](https://www.npmjs.com/package/@lambdatest/node-tunnel). The browser is set in `customLaunchers` in the same file, with `tunnel: true` and the tunnel name.
 
-### Local testing with TestMu AI Tunnel
-
-To test locally hosted apps, set up the TestMu AI tunnel. OS-specific guides:
+To learn more about the tunnel:
 
 - [Local Testing on Windows](https://www.testmuai.com/support/docs/local-testing-for-windows/)
 - [Local Testing on macOS](https://www.testmuai.com/support/docs/local-testing-for-macos/)
 - [Local Testing on Linux](https://www.testmuai.com/support/docs/local-testing-for-linux/)
-
-Add the following to your capabilities:
-
-```js
-tunnel: true,
-```
 
 ### Avoid timeouts with `pseudoActivityInterval`
 
@@ -83,7 +72,7 @@ TestMu AI aborts test sessions if the machine is held idle for 90+ seconds. To k
 ```js
 customLaunchers: {
   chrome: {
-    pseudoActivityInterval: 5000 // 5s heartbeat
+    pseudoActivityInterval: 15000 // 15s heartbeat
   }
 }
 ```
